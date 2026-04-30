@@ -31,11 +31,11 @@ function App() {
   };
 
   const toggleTask = (id: string) => {
-    setTasks(
-      tasks.map((item) =>
-        item.id === id ? { ...item, isComplete: !item.isComplete } : item,
-      ),
+    const updatedTasks = tasks.map((item) =>
+      item.id === id ? { ...item, isComplete: !item.isComplete } : item,
     );
+    updatedTasks.sort((a, b) => Number(a.isComplete) - Number(b.isComplete));
+    setTasks(updatedTasks);
   };
 
   const addTask = () => {
@@ -45,7 +45,7 @@ function App() {
       text: currentTask,
       isComplete: false,
     };
-    setTasks([...tasks, newTask]);
+    setTasks([newTask, ...tasks]);
     setCurrentTask("");
   };
 

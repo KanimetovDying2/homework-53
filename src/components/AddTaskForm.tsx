@@ -6,8 +6,8 @@ interface Props {
 
 const AddTaskForm = ({ value, onChange, onAdd }: Props) => {
   return (
-    <div className="container">
-      <input type="text" value={value} onChange={onChange} placeholder="Ваши мысли..."></input>
+    <div className="add-form">
+      <input type="text" value={value} onChange={onChange} placeholder="Your thoughts..."></input>
       <button onClick={onAdd}>Add</button>
     </div>
   );

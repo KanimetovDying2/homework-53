@@ -8,15 +8,17 @@ interface Props {
 
 const Task = ({ task, onRemove, onToggle }: Props) => {
   return (
-    <div className="container">
-      <span className={`task-text ${task.isComplete ? "completed" : ""}`}>
-        {task.text}
-      </span>
-      <input
-        type="checkbox"
-        checked={task.isComplete}
-        onChange={() => onToggle(task.id)}
-      />
+    <div className="task-item">
+      <div className="task-content">
+        <input
+          type="checkbox"
+          checked={task.isComplete}
+          onChange={() => onToggle(task.id)}
+        />
+        <span className={`task-text ${task.isComplete ? "completed" : ""}`}>
+          {task.text}
+        </span>
+      </div>
       <button onClick={() => onRemove(task.id)}>Delete</button>
     </div>
   );

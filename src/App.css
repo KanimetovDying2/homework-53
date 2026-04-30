@@ -1,18 +1,102 @@
-.task-text {
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
+:root {
+  --primary-color: #ff0000;
+  --danger-color: #810000;
+  --bg-main: #8e0000;
+  --bg-card: #000000;
+  --text-main: #ffffff;
+  --text-muted: #ff0000;
+  --border-color: #dddddd;
+
+  --radius: 8px;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --transition: 0.3s ease;
 }
 
-.completed {
-  text-decoration: line-through;
-  color: #888;
-  opacity: 0.6;
+body {
+  background-color: #000;
+}
+
+.container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--bg-main);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex-grow: 1;
+  padding: 10px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary-color);
 }
 
 .task-item {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 10px;
-  border-bottom: 1px solid #eee;
+  justify-content: space-between;
+  background: var(--bg-card);
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1px solid #eee;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.task-text {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background-color: var(--danger-color);
+  color: white;
+  font-weight: 600;
+  transition: opacity var(--transition);
+}
+
+.add-form button {
+  background-color: var(--primary-color);
+}
+
+button:hover {
+  opacity: 0.8;
 }
