@@ -5,9 +5,20 @@ interface Props {
 }
 
 const AddTaskForm = ({ value, onChange, onAdd }: Props) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      onAdd();
+    }
+  };
   return (
     <div className="add-form">
-      <input type="text" value={value} onChange={onChange} placeholder="Your thoughts..."></input>
+      <input
+        type="text"
+        value={value}
+        onChange={onChange}
+        onKeyDown={handleKeyDown}
+        placeholder="Your thoughts..."
+      ></input>
       <button onClick={onAdd}>Add</button>
     </div>
   );

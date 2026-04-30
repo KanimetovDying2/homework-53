@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import type { ITask } from "./components/types.ts";
 import AddTaskForm from "./components/AddTaskForm";
 import Task from "./components/Task";
+import Modal from "./components/Modal";
 import "./App.css";
 
-function App() {
+const App = () => {
   const [tasks, setTasks] = useState<ITask[]>(() => {
     const saved = localStorage.getItem("todo_tasks");
     return saved
@@ -17,13 +18,18 @@ function App() {
   });
 
   const [currentTask, setCurrentTask] = useState<string>("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     localStorage.setItem("todo_tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  const removeTask = (id: string) => {
-    setTasks(tasks.filter((item) => item.id !== id));
+  const openModal = (id: string) => setDeletingId(id);
+  const confirmDelete = () => {
+    if (deletingId) {
+      setTasks(tasks.filter((t) => t.id !== deletingId));
+      setDeletingId(null);
+    }
   };
 
   const onChangeInput = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,17 +62,21 @@ function App() {
         onChange={onChangeInput}
         onAdd={addTask}
       />
-
+      <Modal
+        isOpen={!!deletingId}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeletingId(null)}
+      />
       {tasks.map((item) => (
         <Task
           key={item.id}
           task={item}
-          onRemove={removeTask}
+          onRemove={openModal}
           onToggle={toggleTask}
         />
       ))}
     </div>
   );
-}
+};
 
 export default App;
