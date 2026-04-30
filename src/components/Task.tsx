@@ -11,3 +11,5 @@ const Task = ({task, onRemove}: Props) => {
         <button onClick={() => onRemove(task.id)}>Delete</button>
     </div>
 }
+
+export default Task;
