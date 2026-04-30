@@ -1,15 +1,25 @@
-import type {ITask} from "./types";
+import type { ITask } from "./types";
 
 interface Props {
-    task: ITask;
-    onRemove: (id: string) => void
+  task: ITask;
+  onRemove: (id: string) => void;
+  onToggle: (id: string) => void;
 }
 
-const Task = ({task, onRemove}: Props) => {
-    return <div className="mother">
-        <b>{task.text}</b>
-        <button onClick={() => onRemove(task.id)}>Delete</button>
+const Task = ({ task, onRemove, onToggle }: Props) => {
+  return (
+    <div className="container">
+      <span className={`task-text ${task.isComplete ? "completed" : ""}`}>
+        {task.text}
+      </span>
+      <input
+        type="checkbox"
+        checked={task.isComplete}
+        onChange={() => onToggle(task.id)}
+      />
+      <button onClick={() => onRemove(task.id)}>Delete</button>
     </div>
-}
+  );
+};
 
 export default Task;
