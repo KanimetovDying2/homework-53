@@ -9,8 +9,8 @@ const Modal = ({ isOpen, onConfirm, onCancel }: ModalProps) => {
   return (
     <div className="modal-overlay">
       <div className="modal-content">
-        <h3>DELETE THIS TASK?</h3>
-        <p>ARE YOU SURE?</p>
+        <h3>Delete this task?</h3>
+        <p>Are you sure?</p>
         <div className="modal-buttons">
           <button onClick={onConfirm} className="confirm-btn">
             Yes
